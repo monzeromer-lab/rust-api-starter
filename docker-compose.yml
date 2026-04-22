@@ -1,0 +1,58 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: rust_api_starter
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    env_file:
+      - .env
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Opt-in dev profile: recompile on source change.
+  # Run with:  docker compose --profile dev up api-watch
+  api-watch:
+    profiles: ["dev"]
+    image: rust:latest
+    working_dir: /workspace
+    command: >
+      sh -c "cargo install cargo-watch --locked --version ^8 &&
+             cargo watch -x 'run --bin rust-api-starter'"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/rust_api_starter
+      HOST: 0.0.0.0
+      PORT: 8080
+      LOCALES_DIR: /workspace/locales
+    volumes:
+      - .:/workspace
+      - cargo-cache:/usr/local/cargo/registry
+      - target-cache:/workspace/target
+    ports:
+      - "8081:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  cargo-cache:
+  target-cache:

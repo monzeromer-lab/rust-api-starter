@@ -1,0 +1,37 @@
+[package]
+name = "rust-api-starter-auth"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[lib]
+name = "auth"
+path = "src/lib.rs"
+
+[dependencies]
+common.workspace = true
+db.workspace = true
+actix-web.workspace = true
+actix-service.workspace = true
+async-trait.workspace = true
+futures-util.workspace = true
+sqlx.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+argon2.workspace = true
+jsonwebtoken.workspace = true
+rand.workspace = true
+sha2.workspace = true
+hex.workspace = true
+validator.workspace = true
+utoipa.workspace = true
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }

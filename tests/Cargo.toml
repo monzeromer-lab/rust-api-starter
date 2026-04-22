@@ -1,0 +1,61 @@
+[package]
+name = "integration-tests"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+version.workspace = true
+publish = false
+
+[lib]
+path = "integration/helpers.rs"
+
+[[test]]
+name = "auth_flow"
+path = "integration/auth_flow.rs"
+
+[[test]]
+name = "users_crud"
+path = "integration/users_crud.rs"
+
+[[test]]
+name = "i18n"
+path = "integration/i18n.rs"
+
+[[test]]
+name = "rate_limit"
+path = "integration/rate_limit.rs"
+
+[[test]]
+name = "i18n_matrix"
+path = "integration/i18n_matrix.rs"
+
+[[test]]
+name = "plural_forms"
+path = "integration/plural_forms.rs"
+
+[[test]]
+name = "db_transactional"
+path = "integration/db_transactional.rs"
+
+[dependencies]
+common.workspace = true
+config.workspace = true
+db.workspace = true
+auth.workspace = true
+users.workspace = true
+api.workspace = true
+actix-web.workspace = true
+tokio.workspace = true
+sqlx.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+reqwest.workspace = true
+unic-langid.workspace = true
+uuid.workspace = true
+fluent.workspace = true
+once_cell = "1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

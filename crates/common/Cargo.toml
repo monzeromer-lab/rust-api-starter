@@ -1,0 +1,25 @@
+[package]
+name = "common"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+validator.workspace = true
+actix-web.workspace = true
+fluent.workspace = true
+fluent-bundle.workspace = true
+fluent-syntax.workspace = true
+unic-langid.workspace = true
+intl-memoizer.workspace = true
+accept-language.workspace = true
+utoipa.workspace = true

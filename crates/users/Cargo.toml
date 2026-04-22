@@ -1,0 +1,31 @@
+[package]
+name = "rust-api-starter-users"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[lib]
+name = "users"
+path = "src/lib.rs"
+
+[dependencies]
+common.workspace = true
+db.workspace = true
+auth.workspace = true
+actix-web.workspace = true
+async-trait.workspace = true
+sqlx.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+validator.workspace = true
+utoipa.workspace = true
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }

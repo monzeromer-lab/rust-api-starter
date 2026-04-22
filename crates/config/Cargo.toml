@@ -1,0 +1,21 @@
+[package]
+name = "rust-api-starter-config"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[lib]
+name = "config"
+path = "src/lib.rs"
+
+[dependencies]
+common.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+dotenvy.workspace = true
+envy.workspace = true
+tracing.workspace = true
+unic-langid.workspace = true

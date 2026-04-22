@@ -1,0 +1,94 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/common",
+    "crates/config",
+    "crates/db",
+    "crates/auth",
+    "crates/users",
+    "crates/api",
+    "crates/app",
+    "tests",
+]
+
+[workspace.package]
+edition = "2021"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+authors = ["Monzer Omer <monzer.a.omer@gmail.com>"]
+repository = "https://github.com/monzeromer-lab/rust-api-starter"
+version = "2.0.0"
+
+[workspace.dependencies]
+# Internal
+common = { path = "crates/common" }
+config = { path = "crates/config", package = "rust-api-starter-config" }
+db = { path = "crates/db", package = "rust-api-starter-db" }
+auth = { path = "crates/auth", package = "rust-api-starter-auth" }
+users = { path = "crates/users", package = "rust-api-starter-users" }
+api = { path = "crates/api", package = "rust-api-starter-api" }
+
+# Web / async
+actix-web = "4"
+actix-service = "2"
+actix-cors = "0.7"
+governor = "0.8"
+tokio = { version = "1", features = ["full"] }
+futures-util = "0.3"
+
+# Data
+sqlx = { version = "0.8", default-features = false, features = [
+    "runtime-tokio-rustls",
+    "postgres",
+    "uuid",
+    "chrono",
+    "migrate",
+    "macros",
+] }
+
+# Serde / types
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", default-features = false, features = ["serde", "clock"] }
+
+# Errors / logging
+thiserror = "2"
+anyhow = "1"
+async-trait = "0.1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
+tracing-actix-web = "0.7"
+
+# i18n
+fluent = "0.16"
+fluent-bundle = "0.15"
+fluent-syntax = "0.11"
+unic-langid = { version = "0.9", features = ["macros"] }
+intl-memoizer = "0.5"
+accept-language = "3"
+
+# Auth
+argon2 = "0.5"
+jsonwebtoken = "9"
+rand = "0.8"
+sha2 = "0.10"
+hex = "0.4"
+
+# Validation
+validator = { version = "0.18", features = ["derive"] }
+
+# Config
+dotenvy = "0.15"
+envy = "0.4"
+
+# OpenAPI
+utoipa = { version = "5", features = ["actix_extras", "uuid", "chrono"] }
+utoipa-swagger-ui = { version = "9", features = ["actix-web"] }
+
+# Test
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+[profile.release]
+lto = "thin"
+debug = 1

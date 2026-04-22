@@ -1,0 +1,44 @@
+# /etc/systemd/system/rust-api-starter.service
+#
+# After placing this file:
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now rust-api-starter
+#
+# Logs: journalctl -u rust-api-starter -f
+
+[Unit]
+Description=rust-api-starter HTTP API
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=rust-api
+Group=rust-api
+WorkingDirectory=/opt/rust-api-starter
+ExecStart=/opt/rust-api-starter/rust-api-starter
+EnvironmentFile=/opt/rust-api-starter/.env
+Restart=always
+RestartSec=5
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/rust-api-starter
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+
+# Resource limits
+LimitNOFILE=65536
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

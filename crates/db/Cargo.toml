@@ -1,0 +1,22 @@
+[package]
+name = "rust-api-starter-db"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[lib]
+name = "db"
+path = "src/lib.rs"
+
+[dependencies]
+common.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+serde.workspace = true

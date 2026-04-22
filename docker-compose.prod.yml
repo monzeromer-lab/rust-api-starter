@@ -1,0 +1,19 @@
+# Production reference. Override with your own values:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+services:
+  postgres:
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    ports: []            # do not expose postgres to the host in production
+    restart: always
+
+  api:
+    environment:
+      APP_ENV: production
+      RUST_LOG: info
+      MIGRATE_ON_STARTUP: "false"  # apply migrations via a separate job
+      DOCS_ENABLED: "false"
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET (>= 32 chars)}
+      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@postgres:5432/rust_api_starter
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+    restart: always

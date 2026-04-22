@@ -1,0 +1,21 @@
+[package]
+name = "app"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[[bin]]
+name = "rust-api-starter"
+path = "src/main.rs"
+
+[dependencies]
+api.workspace = true
+config.workspace = true
+actix-web.workspace = true
+anyhow.workspace = true
+dotenvy.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

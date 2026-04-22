@@ -1,0 +1,50 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build rustdoc
+        env:
+          RUSTDOCFLAGS: "-D warnings --enable-index-page -Zunstable-options"
+        # --enable-index-page requires nightly; fall back gracefully.
+        run: |
+          cargo doc --workspace --no-deps --document-private-items || cargo doc --workspace --no-deps
+      - name: Add index redirect
+        run: |
+          cat > target/doc/index.html <<'HTML'
+          <!doctype html>
+          <meta http-equiv="refresh" content="0; url=rust_api_starter/">
+          <link rel="canonical" href="rust_api_starter/">
+          HTML
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: target/doc
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

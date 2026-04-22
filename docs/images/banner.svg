@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" role="img" aria-label="rust-api-starter hero banner">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="400" fill="url(#g)"/>
+  <g fill="#fbbf24" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700">
+    <text x="64" y="180" font-size="72">rust-api-starter</text>
+  </g>
+  <g fill="#fef3c7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="400">
+    <text x="64" y="232" font-size="24">A production-ready Rust REST API workspace</text>
+    <text x="64" y="266" font-size="24">— with built-in English + Arabic localization</text>
+  </g>
+  <g fill="#e2e8f0" font-family="'Courier New', monospace" font-size="14" opacity="0.7">
+    <text x="64" y="332">Cargo workspace · Actix Web · SQLx · Fluent i18n · utoipa · argon2id</text>
+  </g>
+</svg>
