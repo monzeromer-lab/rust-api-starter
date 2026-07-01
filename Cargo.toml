@@ -32,7 +32,7 @@ api = { path = "crates/api", package = "rust-api-starter-api" }
 actix-web = "4"
 actix-service = "2"
 actix-cors = "0.7"
-governor = "0.8"
+governor = "0.10"
 tokio = { version = "1", features = ["full"] }
 futures-util = "0.3"
 
@@ -61,22 +61,22 @@ tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
 tracing-actix-web = "0.7"
 
 # i18n
-fluent = "0.16"
-fluent-bundle = "0.15"
-fluent-syntax = "0.11"
+fluent = "0.17"
+fluent-bundle = "0.16"
+fluent-syntax = "0.12"
 unic-langid = { version = "0.9", features = ["macros"] }
 intl-memoizer = "0.5"
 accept-language = "3"
 
 # Auth
 argon2 = "0.5"
-jsonwebtoken = "9"
-rand = "0.8"
-sha2 = "0.10"
+jsonwebtoken = "10"
+rand = "0.10"
+sha2 = "0.11"
 hex = "0.4"
 
 # Validation
-validator = { version = "0.18", features = ["derive"] }
+validator = { version = "0.20", features = ["derive"] }
 
 # Config
 dotenvy = "0.15"
